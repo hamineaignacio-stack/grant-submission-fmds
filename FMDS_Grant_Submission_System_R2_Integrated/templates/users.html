@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block title %}User management{% endblock %}
+{% block content %}<h2>User management</h2><p class="text-muted">Assign institutional roles only to authorized personnel.</p>
+<div class="card"><div class="table-responsive"><table class="table align-middle mb-0"><thead><tr><th>ID</th><th>Name</th><th>Email</th><th>Role</th><th>Change role</th></tr></thead><tbody>
+{% for u in users %}<tr><td>{{ u.id }}</td><td>{{ u.name }}</td><td>{{ u.email }}</td><td>{{ u.role }}</td><td><form method="post" action="{{ url_for('change_role', user_id=u.id) }}" class="d-flex gap-2"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><select class="form-select form-select-sm" name="role">{% for r in ['applicant','reviewer','chair','dean','admin'] %}<option value="{{ r }}" {% if u.role == r %}selected{% endif %}>{{ r }}</option>{% endfor %}</select><button class="btn btn-sm btn-outline-success">Save</button></form></td></tr>{% endfor %}
+</tbody></table></div></div>{% endblock %}

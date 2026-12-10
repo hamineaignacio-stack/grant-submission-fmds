@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% block title %}Dashboard{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+<div><h2 class="mb-1">Dashboard</h2><p class="text-muted mb-0">Welcome, {{ current_user.name }}. You are signed in as <strong>{{ current_user.role|title }}</strong>.</p></div>
+{% if current_user.role == 'applicant' %}<a class="btn btn-success" href="{{ url_for('new_application') }}">+ New application</a>{% endif %}
+</div>
+<div class="card mb-4"><div class="card-header fw-semibold">Applications</div><div class="table-responsive">
+<table class="table table-hover align-middle mb-0"><thead><tr><th>Protocol / ID</th><th>Type</th><th>Research title</th><th>Status</th><th></th></tr></thead><tbody>
+{% for a in applications %}
+<tr><td>{{ a.protocol_number or ('Pending #' ~ a.id) }}</td><td><span class="badge text-bg-secondary">{{ a.grant_type }}</span></td><td>{{ a.title }}</td><td>{{ a.status }}</td><td><a class="btn btn-sm btn-outline-success" href="{{ url_for('application_detail', app_id=a.id) }}">Open</a></td></tr>
+{% else %}<tr><td colspan="5" class="text-center text-muted py-4">No applications to display.</td></tr>{% endfor %}
+</tbody></table></div></div>
+{% endblock %}

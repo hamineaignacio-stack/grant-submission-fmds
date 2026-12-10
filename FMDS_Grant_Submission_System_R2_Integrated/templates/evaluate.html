@@ -1,0 +1,16 @@
+{% extends "base.html" %}{% block title %}Evaluate application{% endblock %}
+{% block content %}
+<h2>Evaluate {{ app.grant_type }} application</h2><p class="text-muted">{{ app.protocol_number }} · {{ app.title }}</p>
+<div class="alert alert-light border small"><strong>Rating guide</strong><br><strong>Satisfactory (S):</strong> Meets the criterion and requires no substantive revision.<br><strong>Needs revisions (NR):</strong> Generally meets the criterion but needs clarification, strengthening, or revision.<br><strong>Unsatisfactory (U):</strong> Does not adequately meet the criterion and requires substantial revision before recommendation.</div>
+<form method="post" class="card card-body"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+{% for criterion in criteria %}
+<div class="border-bottom py-3"><h6>{{ loop.index }}. {{ criterion }}</h6>
+<div class="d-flex gap-3 flex-wrap mb-2">
+{% set criterion_index = loop.index0 %}
+{% for rating in ['S','NR','U'] %}<label><input type="radio" name="rating_{{ criterion_index }}" value="{{ rating }}" required> {{ {'S':'Satisfactory (S)','NR':'Needs revisions (NR)','U':'Unsatisfactory (U)'}[rating] }}</label>{% endfor %}
+</div>
+<textarea class="form-control" name="comments_{{ criterion_index }}" placeholder="Comments and recommended revisions" rows="3"></textarea>
+</div>
+{% endfor %}
+<button class="btn btn-success mt-3">Submit evaluation</button></form>
+{% endblock %}

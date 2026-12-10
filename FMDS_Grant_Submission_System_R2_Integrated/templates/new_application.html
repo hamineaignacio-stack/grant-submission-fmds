@@ -1,0 +1,74 @@
+{% extends "base.html" %}{% block title %}New application{% endblock %}
+{% block content %}
+<h2>New grant application</h2>
+<p class="text-muted">Complete the information and upload the required files. Required-file checking confirms uploads only; the administrator performs eligibility verification.</p>
+<form method="post" enctype="multipart/form-data" class="card card-body" id="applicationForm">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<div class="row g-3">
+<div class="col-md-4"><label class="form-label">Grant type</label><select class="form-select" name="grant_type" id="grantType" required><option value="">Choose...</option><option>RDG</option><option>URG</option></select></div>
+<div class="col-md-8"><label class="form-label">Research title</label><input class="form-control" name="title" required></div>
+<div class="col-md-6"><label class="form-label">Position / Designation</label><input class="form-control" name="applicant_position"></div>
+<div class="col-md-6"><label class="form-label">Program / Unit (write the complete name)</label><input class="form-control" name="program_unit"></div>
+<div class="col-md-6 rdg-field"><label class="form-label">Field Entry</label><input class="form-control" name="field_entry"></div>
+<div class="col-md-6 rdg-field"><label class="form-label">Date Submitted</label><input class="form-control" type="date" name="date_submitted"></div>
+<div class="col-md-6 rdg-field"><label class="form-label">UPOU RDG Application count</label><input class="form-control" type="number" min="1" name="rdg_application_count"></div>
+<div class="col-md-6 rdg-field"><label class="form-label">Research paper category</label><select class="form-select" name="paper_category"><option value="">Choose...</option><option>Disciplinal</option><option>ODeL-related</option></select></div>
+<div class="col-12 rdg-field"><label class="form-label">Co-author names and institutional affiliations (if applicable)</label><textarea class="form-control" name="coauthor_affiliations" rows="2"></textarea></div>
+<div class="col-md-6 urg-field"><label class="form-label">Link to proposal</label><input class="form-control" type="url" name="proposal_link"></div>
+<div class="col-md-6 urg-field"><label class="form-label">Email Address</label><input class="form-control" type="email" name="applicant_email"></div>
+<div class="col-12"><label class="form-label">Co-proponents / Co-authors (if any)</label><textarea class="form-control" name="co_proponents" rows="2"></textarea></div>
+<div class="col-md-6 rdg-field"><label class="form-label">Conference name</label><input class="form-control" name="conference_name"></div>
+<div class="col-md-6 rdg-field"><label class="form-label">Conference inclusive dates</label><input class="form-control" name="conference_dates" placeholder="e.g. 10–12 September 2027"></div>
+<div class="col-md-6 rdg-field"><label class="form-label">Days until conference (for 70-day requirement)</label><input class="form-control" type="number" min="0" name="conference_days_until" id="daysUntil"></div>
+<div class="col-md-6 urg-field"><label class="form-label">Total budget (PhP)</label><input class="form-control" name="budget"></div>
+<div class="col-md-6 urg-field"><label class="form-label">Proposed research period</label><input class="form-control" name="research_period" placeholder="e.g. January–December 2027"></div>
+<div class="col-md-6 urg-field"><label class="form-label">Date of Application</label><input class="form-control" type="date" name="date_submitted"></div>
+<div class="col-md-6 urg-field"><label class="form-label">Prior University Research Grant in the Same Calendar Year?</label><select class="form-select" name="prior_urg_same_year"><option value="">Choose...</option><option>No</option><option>Yes</option></select></div>
+<div class="col-md-6 urg-field"><label class="form-label">If yes, provide details</label><input class="form-control" name="prior_urg_explanation"></div>
+<div class="col-12 urg-field"><label class="form-label">Type of research (check all that apply)</label><div class="d-flex gap-3 flex-wrap">{% for item in ['Disciplinal Research','ODeL-Related Research','Interdisciplinary Research','Others'] %}<label><input type="checkbox" name="research_type" value="{{ item }}"> {{ item }}</label>{% endfor %}</div></div>
+<div class="col-12 urg-field"><h5 class="mt-2">Previous URG Completion Requirement Compliance</h5></div>
+<div class="col-md-6 urg-field"><label class="form-label">Title of Previous URG</label><input class="form-control" name="previous_urg_title"></div>
+<div class="col-md-6 urg-field"><label class="form-label">Period of Implementation</label><input class="form-control" name="previous_urg_period"></div>
+<div class="col-md-6 urg-field"><label class="form-label">Presented in a public forum</label><select class="form-select" name="previous_urg_public_forum"><option value="">Choose...</option><option>Yes</option><option>No</option><option>N/A</option></select></div>
+<div class="col-md-6 urg-field"><label class="form-label">Final report in publishable form / peer-reviewed publication submitted</label><select class="form-select" name="previous_urg_final_report"><option value="">Choose...</option><option>Yes</option><option>No</option><option>N/A</option></select></div>
+<div class="col-md-6 urg-field"><label class="form-label">Date submitted</label><input class="form-control" type="date" name="previous_urg_date_submitted"></div>
+<div class="col-md-6 urg-field"><label class="form-label">Remarks</label><input class="form-control" name="previous_urg_remarks"></div>
+<div class="col-md-6 urg-field"><label class="form-label">Status</label><input class="form-control" name="previous_urg_status"></div>
+<div class="col-md-6 urg-field"><label class="form-label">Link to certificate of recognition as resource person</label><input class="form-control" type="url" name="recognition_certificate_link"></div>
+<div class="col-md-6 urg-field"><label class="form-label">Certificate status</label><input class="form-control" name="recognition_status"></div>
+<div class="col-md-6 urg-field"><label class="form-label">Link to article</label><input class="form-control" type="url" name="article_link"></div>
+<div class="col-md-6 urg-field"><label class="form-label">Article status</label><input class="form-control" name="article_status"></div>
+</div>
+<hr><h5>Required documents</h5>
+<div id="rdgDocs" class="doc-group">
+{% for key,label,required in rdg_docs %}
+<div class="mb-3"><label class="form-label">{{ label }} {% if required %}<span class="text-danger">*</span>{% else %}<span class="text-muted">(if applicable)</span>{% endif %}</label>
+<input class="form-control" type="file" name="{{ key }}" accept=".pdf,.doc,.docx,.odt" {% if required %}data-required="true"{% endif %} {% if key == 'rdg_justification' %}id="justificationFile"{% endif %}></div>
+{% endfor %}
+</div>
+<div id="urgDocs" class="doc-group">
+{% for key,label,required in urg_docs %}
+<div class="mb-3"><label class="form-label">{{ label }} {% if required %}<span class="text-danger">*</span>{% else %}<span class="text-muted">(if applicable)</span>{% endif %}</label>
+<input class="form-control" type="file" name="{{ key }}" accept=".pdf,.doc,.docx,.odt" {% if required %}data-required="true"{% endif %}></div>
+{% endfor %}
+</div>
+<div class="alert alert-info small">Maximum total upload size: 20 MB. Accepted formats: PDF, DOC, DOCX, ODT. Do not upload confidential material to an unapproved test deployment.</div>
+<button class="btn btn-success">Submit application</button>
+</form>
+<script>
+const typeSelect = document.getElementById('grantType');
+function updateDocs() {
+  const isRDG = typeSelect.value === 'RDG';
+  document.getElementById('rdgDocs').hidden = !isRDG;
+  document.getElementById('urgDocs').hidden = typeSelect.value !== 'URG';
+  document.querySelectorAll('.rdg-field').forEach(x => x.hidden = !isRDG);
+  document.querySelectorAll('.urg-field').forEach(x => x.hidden = typeSelect.value !== 'URG');
+  document.querySelectorAll('#rdgDocs input, #urgDocs input').forEach(x => {
+    x.required = x.dataset.required === 'true' &&
+      ((isRDG && x.closest('#rdgDocs')) || (!isRDG && x.closest('#urgDocs')));
+  });
+}
+typeSelect.addEventListener('change', updateDocs);
+updateDocs();
+</script>
+{% endblock %}
